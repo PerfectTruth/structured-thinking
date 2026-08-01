@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F0EB;
+    --ink:#14171C;
+    --graphite:#6B6B63;
+    --rule:#D8D3C8;
+    --gold-highlight:#D4AF37;
+    --brass:#B08A3E;
+    --antique:#C9A227;
+    --bronze:#8A6D1F;
+    --teal:#2F5D62;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'IBM Plex Sans',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  .display{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- static sections ---------- */
+  .hero{
+    min-height:100vh;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem;
+  }
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:var(--brass);
+    margin-bottom:1.2rem;
+  }
+  .hero h1{
+    font-weight:500;
+    font-size:clamp(48px,9vw,110px);
+    line-height:1;
+    margin-bottom:1.2rem;
+  }
+  .hero p{
+    font-size:16px;
+    color:var(--graphite);
+    max-width:420px;
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:2.5rem;
+    font-size:12px;
+    color:var(--graphite);
+    letter-spacing:0.05em;
+  }
+
+  .statement{
+    min-height:60vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:4rem 2rem;
+  }
+  .statement p{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:clamp(24px,4vw,38px);
+    max-width:680px;
+    text-align:center;
+    line-height:1.4;
+  }
+
+  /* ---------- dynamic scroll-zone sections ---------- */
+  #scrollzone{transition:color 0.18s ease;}
+  body{transition:none;}
+  .section{
+    min-height:100vh;
+    min-height:100svh;
+    padding:6rem 2rem;
+    max-width:960px;
+    margin:0 auto;
+  }
+  .section-label{
+    font-size:12px;
+    letter-spacing:0.08em;
+    margin-bottom:2rem;
+    transition:color 0.18s ease;
+  }
+  .section h2{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(32px,5vw,56px);
+    margin-bottom:2.5rem;
+  }
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));
+    gap:1.25rem;
+  }
+  .card{
+    border:0.5px solid var(--rule);
+    border-radius:4px;
+    padding:1.5rem;
+    transition:border-color 0.18s ease;
+  }
+  .card p.title{font-size:15px;font-weight:500;margin-bottom:6px;}
+  .card p.desc{font-size:13px;color:var(--graphite);line-height:1.6;}
+
+  .contact-inner{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    min-height:60vh;
+    min-height:60svh;
+  }
+  .contact-inner h2{font-size:clamp(32px,6vw,64px);margin-bottom:1rem;}
+  .contact-link{
+    font-size:14px;
+    text-decoration:underline;
+    transition:color 0.18s ease;
+  }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 640px){
+    .hero{ padding:1.5rem; }
+    .statement{ padding:3rem 1.5rem; min-height:45vh; }
+    .section{ padding:4rem 1.5rem; }
+    .section h2{ margin-bottom:1.75rem; }
+    .cards{ gap:1rem; }
+    .card{ padding:1.25rem; }
+    .eyebrow{ font-size:12px; }
+    .scroll-cue{ bottom:1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <p class="eyebrow mono">수학교육 · AI개발</p>
+  <h1 class="display">이름</h1>
+  <p>증명이든 시스템이든, 명확한 구조 위에 세웁니다.</p>
+  <p class="scroll-cue mono">scroll ↓</p>
+</section>
+
+<section class="statement">
+  <p>수학은 논리로 세계를 증명하고,<br>AI는 논리로 세계를 만듭니다.</p>
+</section>
+
+<div id="scrollzone">
+
+  <section class="section" id="math">
+    <p class="section-label mono" id="label-math">01 · MATH EDUCATION</p>
+    <h2 class="display">가르치고, 설계한 것들</h2>
+    <div class="cards">
+      <div class="card"><p class="title">프로젝트 A</p><p class="desc">간단한 설명이 여기 들어갑니다.</p></div>
+      <div class="card"><p class="title">프로젝트 B</p><p class="desc">간단한 설명이 여기 들어갑니다.</p></div>
+      <div class="card"><p class="title">프로젝트 C</p><p class="desc">간단한 설명이 여기 들어갑니다.</p></div>
+      <div class="card"><p class="title">프로젝트 D</p><p class="desc">간단한 설명이 여기 들어갑니다.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="ai">
+    <p class="section-label mono" id="label-ai">02 · AI DEVELOPMENT</p>
+    <h2 class="display">만들고, 배포한 것들</h2>
+    <div class="cards">
+      <div class="card"><p class="title">프로젝트 E</p><p class="desc">간단한 설명이 여기 들어갑니다.</p></div>
+      <div class="card"><p class="title">프로젝트 F</p><p class="desc">간단한 설명이 여기 들어갑니다.</p></div>
+      <div class="card"><p class="title">프로젝트 G</p><p class="desc">간단한 설명이 여기 들어갑니다.</p></div>
+      <div class="card"><p class="title">프로젝트 H</p><p class="desc">간단한 설명이 여기 들어갑니다.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <p class="section-label mono" id="label-about">03 · ABOUT</p>
+    <h2 class="display">짧은 소개</h2>
+    <p style="max-width:560px;line-height:1.7;color:var(--graphite);">
+      이력, 배경, 관점을 3~4줄로 정리한 텍스트가 여기 들어갑니다.
+      수학교육과 AI개발을 넘나들며 쌓아온 관점을 간결하게 전달합니다.
+    </p>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="contact-inner">
+      <p class="section-label mono" id="label-contact">04 · CONTACT</p>
+      <h2 class="display">Let's talk</h2>
+      <a class="contact-link mono" id="contact-link" href="mailto:hello@example.com">hello@example.com</a>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const stops = [
+    { bg:[242,240,235], text:[20,23,28],  accent:[176,138,62]  }, // math   - paper / ink / brass
+    { bg:[20,23,28],    text:[242,240,235], accent:[47,93,98]  }, // ai     - ink / paper / teal
+    { bg:[242,240,235], text:[20,23,28],  accent:[138,109,31]  }, // about  - paper / ink / bronze
+    { bg:[20,23,28],    text:[242,240,235], accent:[212,175,55]} // contact - ink / paper / gold highlight
+  ];
+
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function lerpRGB(c1,c2,t){
+    return [
+      Math.round(lerp(c1[0],c2[0],t)),
+      Math.round(lerp(c1[1],c2[1],t)),
+      Math.round(lerp(c1[2],c2[2],t))
+    ];
+  }
+  function rgbStr(c){ return `rgb(${c[0]},${c[1]},${c[2]})`; }
+
+  const zone = document.getElementById('scrollzone');
+  const mathEl = document.getElementById('math');
+  const contactEl = document.getElementById('contact');
+  const labels = [
+    document.getElementById('label-math'),
+    document.getElementById('label-ai'),
+    document.getElementById('label-about'),
+    document.getElementById('label-contact')
+  ];
+  const contactLink = document.getElementById('contact-link');
+  const cards = document.querySelectorAll('.card');
+
+  const aiEl = document.getElementById('ai');
+  const aboutEl = document.getElementById('about');
+  const boundaries = [aiEl.offsetTop, aboutEl.offsetTop, contactEl.offsetTop];
+  let TRANSITION_RANGE = Math.min(220, window.innerHeight * 0.22); // px on each side of a boundary where blending happens
+
+  function findIdxFrac(scrollCenter){
+    // before the very first boundary's transition zone -> pure stops[0]
+    if (scrollCenter <= boundaries[0] - TRANSITION_RANGE) return { idx:0, frac:0 };
+    for (let i = 0; i < boundaries.length; i++){
+      const b = boundaries[i];
+      if (scrollCenter <= b + TRANSITION_RANGE){
+        const frac = (scrollCenter - (b - TRANSITION_RANGE)) / (2 * TRANSITION_RANGE);
+        return { idx:i, frac: Math.min(Math.max(frac, 0), 1) };
+      }
+    }
+    // past the last boundary's transition zone -> pure final stop
+    return { idx: stops.length - 2, frac: 1 };
+  }
+
+  function easeInOutCubic(t){
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function updateColors(){
+    const scrollCenter = window.scrollY + window.innerHeight * 0.5;
+    const { idx, frac } = findIdxFrac(scrollCenter);
+    const a = stops[idx];
+    const b = stops[Math.min(idx + 1, stops.length - 1)];
+
+    // background is set on <body> itself — a single element owns the color for the
+    // entire page (hero/statement included), so there's no boundary between two
+    // separately-colored elements where a seam could ever appear.
+    const easedFrac = easeInOutCubic(frac);
+    const bg = lerpRGB(a.bg, b.bg, easedFrac);
+    document.body.style.backgroundColor = rgbStr(bg);
+
+    // text/accent: hard-swap at the midpoint instead of blending. Blending two saturated
+    // accent hues (e.g. gold -> teal) in RGB passes through a dull, muddy in-between color,
+    // which is exactly what looked "not clean". A crisp swap + short CSS transition keeps
+    // both colors true instead of averaging them.
+    const target = frac < 0.5 ? a : b;
+    zone.style.color = rgbStr(target.text);
+    labels.forEach(l => l.style.color = rgbStr(target.accent));
+    contactLink.style.color = rgbStr(target.accent);
+    cards.forEach(c => c.style.borderColor = rgbStr(target.accent));
+  }
+
+  let ticking = false;
+  function onScroll(){
+    if (!ticking){
+      requestAnimationFrame(() => {
+        updateColors();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive:true });
+  window.addEventListener('resize', () => {
+    TRANSITION_RANGE = Math.min(220, window.innerHeight * 0.22);
+    updateColors();
+  });
+  updateColors();
+</script>
+
+</body>
+</html>
