@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F0EB;
+    --ink:#14171C;
+    --graphite:#6B6B63;
+    --rule:#D8D3C8;
+    --gold-highlight:#D4AF37;
+    --gold-highlight-dark:#F0D48A;
+    --brass:#B08A3E;
+    --antique:#C9A227;
+    --bronze:#8A6D1F;
+    --teal:#2F5D62;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'IBM Plex Sans',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  .display{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- intro splash: philosophical phrase, dark stage ---------- */
+  #splash{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    background-color:#0E0D0C;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:0 2rem;
+    z-index:99999;
+    transition:opacity 1.2s cubic-bezier(0.65,0,0.35,1), visibility 1.2s;
+  }
+  .splash-logo{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(22px,4vw,40px);
+    line-height:1.5;
+    letter-spacing:normal;
+    text-align:center;
+    max-width:700px;
+    color:#F2F0EB;
+    animation:pulseGlow 1.5s ease-in-out infinite alternate;
+  }
+  #splash.fade-out{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+  @keyframes pulseGlow{
+    0%{ opacity:0.6; transform:scale(0.98); }
+    100%{ opacity:1; transform:scale(1); }
+  }
+
+  #nav{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:100;
+    display:flex;
+    justify-content:center;
+    gap:2.5rem;
+    padding:1.1rem 2rem;
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+  }
+  .nav-link{
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--ink);
+    transition:color 0.4s ease, opacity 0.4s ease;
+    opacity:0.85;
+  }
+  .nav-link:hover{ opacity:1; }
+
+  /* ---------- static sections ---------- */
+  .hero{
+    min-height:100vh;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem;
+  }
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:var(--brass);
+    margin-bottom:1.2rem;
+  }
+  .hero h1{
+    font-weight:500;
+    font-size:clamp(48px,9vw,110px);
+    line-height:1;
+    margin-bottom:1.2rem;
+  }
+  .hero p{
+    font-size:16px;
+    color:var(--graphite);
+    max-width:420px;
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:2.5rem;
+    font-size:12px;
+    color:var(--graphite);
+    letter-spacing:0.05em;
+  }
+
+  .statement{
+    min-height:60vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:4rem 2rem;
+  }
+  .statement p{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:clamp(24px,4vw,38px);
+    max-width:680px;
+    text-align:center;
+    line-height:1.4;
+  }
+
+  /* ---------- dynamic scroll-zone sections ---------- */
+  #scrollzone{transition:color 0.4s ease;}
+  body{transition:none;}
+  .section{
+    min-height:100vh;
+    min-height:100svh;
+    padding:6rem 2rem;
+    max-width:960px;
+    margin:0 auto;
+    scroll-margin-top:64px;
+  }
+  .section-label{
+    font-size:12px;
+    letter-spacing:0.08em;
+    margin-bottom:2rem;
+    transition:color 0.4s ease;
+  }
+  .section-quote{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(18px,2.2vw,24px);
+    line-height:1.5;
+    max-width:520px;
+    color:var(--muted, var(--graphite));
+    margin:-1.2rem 0 2rem;
+  }
+  .section h2{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(32px,5vw,56px);
+    margin-bottom:2.5rem;
+  }
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));
+    gap:1.25rem;
+    perspective:1200px;
+  }
+  .misc-projects{
+    margin-top:2.5rem;
+    padding-top:1.5rem;
+    border-top:0.5px solid var(--rule);
+  }
+  .misc-label{
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--muted, var(--graphite));
+    margin-bottom:0.75rem;
+  }
+  .misc-list{
+    list-style:none;
+    padding:0;
+    margin:0;
+  }
+  .misc-list li{
+    font-size:13px;
+    line-height:1.7;
+    color:var(--muted, var(--graphite));
+    padding:0.4rem 0;
+  }
+  .card{
+    position:relative;
+    overflow:hidden;
+    border:0.5px solid var(--rule);
+    border-radius:2px;
+    padding:1.75rem 1.5rem;
+    transform-style:preserve-3d;
+    will-change:transform;
+    transition:transform 0.4s cubic-bezier(.22,.9,.32,1), border-color 0.25s ease, box-shadow 0.4s ease;
+  }
+  .card:hover{
+    border-color:var(--card-accent, var(--rule));
+    box-shadow:0 24px 44px -26px var(--card-accent, rgba(20,23,28,0.35));
+  }
+  /* cursor-tracking spotlight — very low opacity, just enough to feel alive */
+  .card::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%), var(--card-accent, transparent) 0%, transparent 72%);
+    opacity:0;
+    transition:opacity 0.4s ease;
+    pointer-events:none;
+  }
+  .card:hover::before{ opacity:0.10; }
+
+  /* --- idea 1 (Math section): brackets slide in around the title --- */
+  .card p.title{
+    position:relative;
+    display:inline-flex;
+    align-items:baseline;
+    font-size:15px;
+    font-weight:500;
+    margin-bottom:6px;
+  }
+  .bracket{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:500;
+    color:var(--card-accent, var(--graphite));
+    opacity:0;
+    transition:opacity 0.3s ease, transform 0.3s ease;
+  }
+  .bracket-l{ transform:translateX(8px); margin-right:4px; }
+  .bracket-r{ transform:translateX(-8px); margin-left:4px; }
+  .card:hover .bracket-l{ opacity:1; transform:translateX(0); }
+  .card:hover .bracket-r{ opacity:1; transform:translateX(0); }
+
+  .card p.desc{font-size:13px;color:var(--muted, var(--graphite));line-height:1.6;transition:color 0.4s ease;}
+  .card-arrow{
+    display:inline-block;
+    margin-top:12px;
+    font-size:12px;
+    letter-spacing:0.03em;
+    color:var(--card-accent, var(--graphite));
+    opacity:0;
+    text-decoration:none;
+    transition:opacity 0.3s ease;
+  }
+  .card:hover .card-arrow{ opacity:1; }
+
+  .contact-inner{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    min-height:60vh;
+    min-height:60svh;
+  }
+  .contact-inner h2{font-size:clamp(32px,6vw,64px);margin-bottom:1rem;}
+  .contact-link{
+    font-size:14px;
+    text-decoration:underline;
+    transition:color 0.4s ease;
+  }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 640px){
+    #nav{ gap:1.4rem; padding:0.9rem 1rem; }
+    .nav-link{ font-size:11px; }
+    .hero{ padding:1.5rem; }
+    .statement{ padding:3rem 1.5rem; min-height:45vh; }
+    .section{ padding:4rem 1.5rem; }
+    .section h2{ margin-bottom:1.75rem; }
+    .cards{ gap:1rem; }
+    .card{ padding:1.25rem; }
+    .eyebrow{ font-size:12px; }
+    .scroll-cue{ bottom:1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-logo">논리는 진리에 이르는<br>가장 정직한 길.</div>
+</div>
+
+<nav id="nav">
+  <a href="#math" class="nav-link mono">Math</a>
+  <a href="#ai" class="nav-link mono">AI</a>
+  <a href="#about" class="nav-link mono">About</a>
+  <a href="#contact" class="nav-link mono">Contact</a>
+</nav>
+
+<section class="hero">
+  <p class="eyebrow mono">수학교육 · AI개발</p>
+  <h1 class="display">박시우</h1>
+  <p>증명이든 시스템이든, 명확한 구조 위에 세웁니다.</p>
+  <p class="scroll-cue mono">scroll ↓</p>
+</section>
+
+<section class="statement">
+  <p>수학은 논리로 증명하고,<br>AI는 논리로 만듭니다.</p>
+</section>
+
+<div id="scrollzone">
+
+  <section class="section" id="math">
+    <p class="section-label mono" id="label-math">01 · MATH EDUCATION</p>
+    <p class="section-quote">논리적으로 사고하는 힘이 몸에 배어,<br>어떤 어려움 앞에서도 스스로 길을 찾을 수 있기를.</p>
+    <h2 class="display">가르치고, 설계한 것들</h2>
+    <div class="cards">
+      <div class="card"><p class="title"><span class="bracket bracket-l">[</span>금천고등학교<span class="bracket bracket-r">]</span></p><p class="desc">2009.08 – 2011.07 (2년) · 1학년 수준별 수업 지도</p><span class="card-arrow mono">2009 – 2011</span></div>
+      <div class="card"><p class="title"><span class="bracket bracket-l">[</span>광명 광문고등학교<span class="bracket bracket-r">]</span></p><p class="desc">2012.04 – 2013.02 · 연구부(교육혁신) · 교무부(수업계)</p><span class="card-arrow mono">2012</span></div>
+      <div class="card"><p class="title"><span class="bracket bracket-l">[</span>광명 광명북고등학교<span class="bracket bracket-r">]</span></p><p class="desc">2013.03 – 2015.02 (2년) · 학급담임(교육과정 · 평가)</p><span class="card-arrow mono">2013 – 2015</span></div>
+      <div class="card"><p class="title"><span class="bracket bracket-l">[</span>자체 제작 교육자료<span class="bracket bracket-r">]</span></p><p class="desc">선수지식을 포함한 부교재·활동지 6권 제작, 엑셀 프로그램 기반 진로적성검사 연동 성적상담 프로그램 개선</p><span class="card-arrow mono">자세히 보기 →</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="ai">
+    <p class="section-label mono" id="label-ai">02 · AI DEVELOPMENT</p>
+    <h2 class="display">만들고, 배포한 것들</h2>
+    <div class="cards">
+      <div class="card"><p class="title"><span class="bracket bracket-l">[</span>구매 감소 고객 예측<span class="bracket bracket-r">]</span></p><p class="desc">4개 제휴사·3개 경쟁사 데이터로 구매 감소 고객을 예측하는 XGBoost 모델 개발. 피처 엔지니어링 담당.</p><a class="card-arrow mono" href="https://github.com/PerfectTruth/cakd3_1st_project-Data_exploration" target="_blank" rel="noopener">GitHub →</a></div>
+      <div class="card"><p class="title"><span class="bracket bracket-l">[</span>흰곰팡이 객체 탐지<span class="bracket bracket-r">]</span></p><p class="desc">YOLOv5 기반 실시간 CCTV 곰팡이 탐지 모델 개발, 한국저작권협회 프로그램 저작권 등록.</p><a class="card-arrow mono" href="https://github.com/PerfectTruth/2nd_project_medicinal-crops_mold-detection" target="_blank" rel="noopener">GitHub →</a></div>
+      <div class="card"><p class="title"><span class="bracket bracket-l">[</span>소장 병변 검출 AI<span class="bracket bracket-r">]</span></p><p class="desc">데이콘 캡슐내시경 병변 검출 경진대회 참가, 250팀 중 19위(상위 10%) 달성.</p><a class="card-arrow mono" href="https://dacon.io/competitions/official/235855" target="_blank" rel="noopener">Dacon →</a></div>
+      <div class="card"><p class="title"><span class="bracket bracket-l">[</span>이미지 기반 유사 디자인 검색<span class="bracket bracket-r">]</span></p><p class="desc">웨딩 플랫폼 기업 재직 중 개발. VGG16 특징 추출과 Homography 정합으로 유사 상품을 검색하는 시스템. 정확도는 확보했으나 검색 속도가 상업화 기준에 못 미쳐 보류.</p><span class="card-arrow mono">2022 · 비공개 프로젝트</span></div>
+      <div class="card"><p class="title"><span class="bracket bracket-l">[</span>AI 학습 지원 서비스<span class="bracket bracket-r">]</span></p><p class="desc">학생이 수학 문제를 촬영하면 자동으로 인식해 풀이를 제시하는 서비스. 아키텍처 설계 완료, 구현 진행 중.</p><span class="card-arrow mono">개발 진행 중</span></div>
+    </div>
+
+    <div class="misc-projects">
+      <p class="misc-label mono">그 외 프로젝트</p>
+      <ul class="misc-list">
+        <li>Circle Planner — 원형 시간표 위에 현재 시각과 24시간 스케줄을 함께 표시하는 프로그램 (개발 중)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <p class="section-label mono" id="label-about">03 · ABOUT</p>
+    <h2 class="display">박시우</h2>
+    <p style="max-width:560px;line-height:1.8;color:var(--muted, var(--graphite));">
+      2009년부터 고등학교에서 수학을 가르쳤습니다. 정답을 빨리 알려주기보다,
+      학생이 스스로 사고하고 답을 찾아가는 과정 자체에 늘 더 무게를 두었습니다.
+      그 믿음으로 부교재와 활동지를 직접 만들고, 학생 한 명 한 명과 꾸준히
+      소통해왔습니다.
+    </p>
+    <p style="max-width:560px;line-height:1.8;margin-top:1.2rem;color:var(--muted, var(--graphite));">
+      2015년 이후에는 이 마음을 더 넓은 방식으로 실현하고 싶어 AI를 공부했습니다.
+      학생에게 실질적으로 도움이 되는 학습 시스템을 직접 만들고 싶었기 때문입니다.
+      개발자로서 데이터를 다루고 모델을 설계하는 법을 배우면서도, 학생과 얼굴을
+      마주하고 함께 답을 찾아가는 현장의 감각은 여전히 놓지 않으려 합니다. 가르치는 일이든
+      만드는 일이든, 결국 같은 질문으로 돌아옵니다 — 어떻게 하면 더 명확하게
+      사고하고, 더 나은 답에 도달할 수 있을까.
+    </p>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="contact-inner">
+      <p class="section-label mono" id="label-contact">04 · CONTACT</p>
+      <h2 class="display">Let's talk</h2>
+      <a class="contact-link mono" id="contact-link" href="mailto:truestar0807@gmail.com">truestar0807@gmail.com</a>
+      <a class="contact-link mono" href="https://github.com/PerfectTruth" style="margin-top:8px;" target="_blank" rel="noopener">github.com/PerfectTruth</a>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const stops = [
+    { bg:[242,240,235], text:[20,23,28],  accent:[176,138,62], muted:[107,107,99]  }, // math   - paper / ink / brass
+    { bg:[20,23,28],    text:[242,240,235], accent:[51,255,51], muted:[163,160,151] }, // ai     - ink / paper / retro terminal green
+    { bg:[242,240,235], text:[20,23,28],  accent:[138,109,31], muted:[107,107,99]  }, // about  - paper / ink / bronze
+    { bg:[20,23,28],    text:[242,240,235], accent:[212,175,55], muted:[163,160,151]} // contact - ink / paper / gold highlight
+  ];
+
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function lerpRGB(c1,c2,t){
+    return [
+      Math.round(lerp(c1[0],c2[0],t)),
+      Math.round(lerp(c1[1],c2[1],t)),
+      Math.round(lerp(c1[2],c2[2],t))
+    ];
+  }
+  function rgbStr(c){ return `rgb(${c[0]},${c[1]},${c[2]})`; }
+
+  const zone = document.getElementById('scrollzone');
+  const mathEl = document.getElementById('math');
+  const contactEl = document.getElementById('contact');
+  const labels = [
+    document.getElementById('label-math'),
+    document.getElementById('label-ai'),
+    document.getElementById('label-about'),
+    document.getElementById('label-contact')
+  ];
+  const contactLinks = document.querySelectorAll('.contact-link');
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(c => {
+    c.addEventListener('mousemove', (e) => {
+      const rect = c.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      c.style.setProperty('--mx', mx + 'px');
+      c.style.setProperty('--my', my + 'px');
+
+      // real 3D tilt, following the cursor — px/py range 0..1 across the card
+      const px = mx / rect.width;
+      const py = my / rect.height;
+      const MAX_TILT = 9; // degrees
+      const rotateX = (0.5 - py) * MAX_TILT;
+      const rotateY = (px - 0.5) * MAX_TILT;
+      c.style.transform = `translateY(-6px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+    c.addEventListener('mouseleave', () => {
+      c.style.transform = '';
+    });
+  });
+  const navBar = document.getElementById('nav');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const aiEl = document.getElementById('ai');
+  const aboutEl = document.getElementById('about');
+  const boundaries = [aiEl.offsetTop, aboutEl.offsetTop, contactEl.offsetTop];
+  let TRANSITION_RANGE = Math.min(420, window.innerHeight * 0.4); // px on each side of a boundary where blending happens
+
+  function findIdxFrac(scrollCenter){
+    // before the very first boundary's transition zone -> pure stops[0]
+    if (scrollCenter <= boundaries[0] - TRANSITION_RANGE) return { idx:0, frac:0 };
+    for (let i = 0; i < boundaries.length; i++){
+      const b = boundaries[i];
+      if (scrollCenter <= b + TRANSITION_RANGE){
+        const frac = (scrollCenter - (b - TRANSITION_RANGE)) / (2 * TRANSITION_RANGE);
+        return { idx:i, frac: Math.min(Math.max(frac, 0), 1) };
+      }
+    }
+    // past the last boundary's transition zone -> pure final stop
+    return { idx: stops.length - 2, frac: 1 };
+  }
+
+  function easeInOutCubic(t){
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function updateColors(){
+    const scrollCenter = window.scrollY + window.innerHeight * 0.5;
+    const { idx, frac } = findIdxFrac(scrollCenter);
+    const a = stops[idx];
+    const b = stops[Math.min(idx + 1, stops.length - 1)];
+
+    // background is set on <body> itself — a single element owns the color for the
+    // entire page (hero/statement included), so there's no boundary between two
+    // separately-colored elements where a seam could ever appear.
+    const easedFrac = easeInOutCubic(frac);
+    const bg = lerpRGB(a.bg, b.bg, easedFrac);
+    document.body.style.backgroundColor = rgbStr(bg);
+
+    // text/accent: hard-swap at the midpoint instead of blending. Blending two saturated
+    // accent hues (e.g. gold -> teal) in RGB passes through a dull, muddy in-between color,
+    // which is exactly what looked "not clean". A crisp swap + short CSS transition keeps
+    // both colors true instead of averaging them.
+    const target = frac < 0.5 ? a : b;
+    zone.style.color = rgbStr(target.text);
+    zone.style.setProperty('--muted', rgbStr(target.muted));
+    labels.forEach(l => l.style.color = rgbStr(target.accent));
+    contactLinks.forEach(l => l.style.color = rgbStr(target.accent));
+    cards.forEach(c => c.style.setProperty('--card-accent', rgbStr(target.accent)));
+
+    // nav sits above every section, so it tracks the same background/text pairing —
+    // a translucent bar tinted with the current bg color, text swapped for contrast.
+    navBar.style.backgroundColor = `rgba(${bg[0]},${bg[1]},${bg[2]},0.72)`;
+    navLinks.forEach(l => l.style.color = rgbStr(target.text));
+  }
+
+  document.body.style.overflow = 'hidden';
+  window.addEventListener('load', () => {
+    const splash = document.getElementById('splash');
+    setTimeout(() => {
+      splash.classList.add('fade-out');
+      document.body.style.overflow = '';
+    }, 1000);
+  });
+
+  let ticking = false;
+  function onScroll(){
+    if (!ticking){
+      requestAnimationFrame(() => {
+        updateColors();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive:true });
+  window.addEventListener('resize', () => {
+    TRANSITION_RANGE = Math.min(420, window.innerHeight * 0.4);
+    updateColors();
+  });
+  updateColors();
+</script>
+
+</body>
+</html>

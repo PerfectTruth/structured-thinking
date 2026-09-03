@@ -262,8 +262,46 @@
     opacity:0;
     text-decoration:none;
     transition:opacity 0.3s ease;
+    background:none;
+    border:none;
+    padding:0;
+    cursor:pointer;
   }
   .card:hover .card-arrow{ opacity:1; }
+
+  /* ---------- lightbox ---------- */
+  #lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(14,13,12,0.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100000;
+    padding:2rem;
+  }
+  #lightbox.open{ display:flex; }
+  #lightbox img{
+    max-width:90vw;
+    max-height:85vh;
+    border-radius:4px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  }
+  #lightbox-close{
+    position:fixed;
+    top:1.5rem;
+    right:1.5rem;
+    font-size:14px;
+    color:#F2F0EB;
+    background:none;
+    border:1px solid rgba(242,240,235,0.3);
+    border-radius:50%;
+    width:36px;
+    height:36px;
+    cursor:pointer;
+    transition:border-color 0.2s ease, opacity 0.2s ease;
+  }
+  #lightbox-close:hover{ border-color:#F2F0EB; }
 
   .contact-inner{
     display:flex;
@@ -342,13 +380,14 @@
       <div class="card"><p class="title"><span class="bracket bracket-l">[</span>흰곰팡이 객체 탐지<span class="bracket bracket-r">]</span></p><p class="desc">YOLOv5 기반 실시간 CCTV 곰팡이 탐지 모델 개발, 한국저작권협회 프로그램 저작권 등록.</p><a class="card-arrow mono" href="https://github.com/PerfectTruth/2nd_project_medicinal-crops_mold-detection" target="_blank" rel="noopener">GitHub →</a></div>
       <div class="card"><p class="title"><span class="bracket bracket-l">[</span>소장 병변 검출 AI<span class="bracket bracket-r">]</span></p><p class="desc">데이콘 캡슐내시경 병변 검출 경진대회 참가, 250팀 중 19위(상위 10%) 달성.</p><a class="card-arrow mono" href="https://dacon.io/competitions/official/235855" target="_blank" rel="noopener">Dacon →</a></div>
       <div class="card"><p class="title"><span class="bracket bracket-l">[</span>이미지 기반 유사 디자인 검색<span class="bracket bracket-r">]</span></p><p class="desc">웨딩 플랫폼 기업 재직 중 개발. VGG16 특징 추출과 Homography 정합으로 유사 상품을 검색하는 시스템. 정확도는 확보했으나 검색 속도가 상업화 기준에 못 미쳐 보류.</p><span class="card-arrow mono">2022 · 비공개 프로젝트</span></div>
+      <div class="card"><p class="title"><span class="bracket bracket-l">[</span>Lyrics Sync Generator<span class="bracket bracket-r">]</span></p><p class="desc">MP3를 보컬·반주로 분리(audio-separator)하고, Whisper STT로 타임싱크를 추출해 가사 파일로 저장. 오디오 파일에 직접 삽입하고 싶을 땐 자체 제작한 메타데이터 관리 도구 AudioMetaSync(mutagen 라이브러리 활용)와 연동.</p><button type="button" class="card-arrow mono demo-trigger" data-demo="assets/lyrics-sync-demo.gif">완성 · 화면 보기 →</button></div>
       <div class="card"><p class="title"><span class="bracket bracket-l">[</span>AI 학습 지원 서비스<span class="bracket bracket-r">]</span></p><p class="desc">학생이 수학 문제를 촬영하면 자동으로 인식해 풀이를 제시하는 서비스. 아키텍처 설계 완료, 구현 진행 중.</p><span class="card-arrow mono">개발 진행 중</span></div>
     </div>
 
     <div class="misc-projects">
       <p class="misc-label mono">그 외 프로젝트</p>
       <ul class="misc-list">
-        <li>Circle Planner — 원형 시간표 위에 현재 시각과 24시간 스케줄을 함께 표시하는 프로그램 (개발 중)</li>
+        <li>Circle Planner — 원형 시간표 위에 현재 시각과 24시간 스케줄을 함께 표시하는 프로그램 (앱 개발 완료, 디자인 수정 중)</li>
       </ul>
     </div>
   </section>
@@ -376,11 +415,16 @@
     <div class="contact-inner">
       <p class="section-label mono" id="label-contact">04 · CONTACT</p>
       <h2 class="display">Let's talk</h2>
-      <a class="contact-link mono" id="contact-link" href="mailto:truestar0807@gmail.com">truestar0807@gmail.com</a>
+      <a class="contact-link mono" id="contact-link" href="mailto:pos001@naver.com">pos001@naver.com</a>
       <a class="contact-link mono" href="https://github.com/PerfectTruth" style="margin-top:8px;" target="_blank" rel="noopener">github.com/PerfectTruth</a>
     </div>
   </section>
 
+</div>
+
+<div id="lightbox">
+  <button id="lightbox-close" class="mono" aria-label="닫기">✕</button>
+  <img id="lightbox-img" src="" alt="프로젝트 데모">
 </div>
 
 <script>
@@ -495,6 +539,32 @@
       splash.classList.add('fade-out');
       document.body.style.overflow = '';
     }, 1000);
+  });
+
+  // ---------- lightbox ----------
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxClose = document.getElementById('lightbox-close');
+
+  function openLightbox(src){
+    lightboxImg.src = src;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    lightboxImg.src = '';
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.demo-trigger').forEach(btn => {
+    btn.addEventListener('click', () => openLightbox(btn.dataset.demo));
+  });
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
   });
 
   let ticking = false;
